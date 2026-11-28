@@ -114,7 +114,14 @@ section{padding:72px 0}
 footer{padding:40px 0 56px;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px}
 
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:24px}
+.hero-art{width:100%;max-width:400px;height:auto;justify-self:end;animation:vznasa 6s ease-in-out infinite}
+.maskot{width:130px;height:auto;flex:none}
+@keyframes vznasa{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-art{max-width:240px;justify-self:center;order:-1;margin-bottom:-8px}
+  .maskot{width:96px}
   .card.big{grid-template-columns:1fr}
   .shot{min-height:0}
   .about{grid-template-columns:1fr}
@@ -125,7 +132,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   section{padding:56px 0}
 }
 @media (min-width:861px){ .grid.two{grid-template-columns:1fr 1fr} }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -149,7 +156,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 <main>
   <div class="hero">
-    <div class="wrap">
+    <div class="wrap hero-grid">
+      <div>
       <span class="eyebrow"><i></i> Nové projekty pribúdajú</span>
       <h1>Nástroje, ktoré robia <span>bežné veci jednoduchšie.</span></h1>
       <p>Vitaj v smogiworld. Tu nájdeš všetky moje projekty na jednom mieste. Sú jednoduché, zadarmo a fungujú hneď, bez registrácie.</p>
@@ -163,6 +171,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
         <div><strong>0 €</strong>zadarmo</div>
         <div><strong>Bez registrácie</strong>otvoríš a ideš</div>
       </div>
+      </div>
+      <img class="hero-art" src="obrazky/sova-pc.svg" alt="Sova Smogi pracuje na počítači" width="400" height="435">
     </div>
   </div>
 
@@ -173,6 +183,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
           <h2>Projekty</h2>
           <p>Každý projekt rieši jednu konkrétnu vec. Klikni a hneď ho použi.</p>
         </div>
+        <img class="maskot" src="obrazky/sova-poznamky.svg" alt="Sova Smogi číta poznámky" width="130" height="141" loading="lazy">
       </div>
       <div class="grid" id="grid"></div>
     </div>
@@ -183,7 +194,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <div class="head"><div>
         <h2>Ako tvorím</h2>
         <p>Štyri pravidlá, podľa ktorých robím každý projekt.</p>
-      </div></div>
+      </div>
+      <img class="maskot" src="obrazky/sova-studuje.svg" alt="Sova Smogi študuje" width="130" height="141" loading="lazy"></div>
       <div class="about">
         <div class="pill"><div class="n">01</div><h3>Jednoducho</h3><p>Pochopíš to na prvý pohľad. Žiadne zložité menu, žiadne návody na 20 strán.</p></div>
         <div class="pill"><div class="n">02</div><h3>Zadarmo a bez registrácie</h3><p>Otvoríš stránku a ideš. Nemusíš zadávať e-mail ani heslo.</p></div>
