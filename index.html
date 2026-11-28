@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>smogiworld – moje projekty</title>
+<meta name="description" content="smogiworld – miesto, kde nájdeš moje projekty a užitočné nástroje. Prvý z nich je PDF Tlač: PDF, Word a Excel v jednej apke, zadarmo.">
+<meta property="og:title" content="smogiworld – moje projekty">
+<meta property="og:description" content="Užitočné nástroje, ktoré robia bežné veci jednoduchšie. Zadarmo a bez registrácie.">
+<meta property="og:image" content="obrazky/pdf-tlac.webp">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236d5cff'/%3E%3Cstop offset='1' stop-color='%2300c2a8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='28' fill='url(%23g)'/%3E%3Cellipse cx='32' cy='32' rx='28' ry='10' fill='none' stroke='white' stroke-opacity='.7' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f7fb; --bg2:#ffffff; --text:#0e1222; --muted:#5b6275; --line:#e4e6ef;
+  --brand1:#6d5cff; --brand2:#00c2a8; --card:#ffffff; --shadow:0 1px 2px rgba(16,20,40,.04),0 8px 30px rgba(16,20,40,.06);
+  --chip:#f0f1f7;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1020; --bg2:#0f1529; --text:#eef0f8; --muted:#a2a9bf; --line:#1f2740;
+    --card:#121a31; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 40px rgba(0,0,0,.35); --chip:#1a2340;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1020; --bg2:#0f1529; --text:#eef0f8; --muted:#a2a9bf; --line:#1f2740;
+  --card:#121a31; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 40px rgba(0,0,0,.35); --chip:#1a2340;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+
+/* Hlavička */
+header{position:sticky;top:0;z-index:10;backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Space Grotesk";font-weight:700;font-size:20px;letter-spacing:-.03em}
+.logo svg{width:30px;height:30px}
+.logo b{background:linear-gradient(90deg,var(--brand1),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav nav{display:flex;gap:6px;align-items:center}
+.nav nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:15px;padding:8px 12px;border-radius:10px}
+.nav nav a:hover{color:var(--text);background:var(--chip)}
+.theme{border:1px solid var(--line);background:var(--card);color:var(--text);width:38px;height:38px;border-radius:10px;cursor:pointer;display:grid;place-items:center;margin-left:4px}
+.theme svg{width:18px;height:18px}
+
+/* Úvod */
+.hero{position:relative;overflow:hidden;padding:96px 0 72px}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;z-index:-1}
+.hero:before{width:520px;height:520px;background:var(--brand1);top:-180px;right:-120px}
+.hero:after{width:420px;height:420px;background:var(--brand2);bottom:-220px;left:-140px;opacity:.3}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:999px;box-shadow:var(--shadow)}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+.hero h1{font-size:clamp(40px,7vw,76px);margin:22px 0 18px;max-width:14ch}
+.hero h1 span{background:linear-gradient(90deg,var(--brand1),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:54ch;margin:0 0 32px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;padding:13px 20px;border-radius:12px;border:1px solid var(--line);background:var(--card);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn.primary{border:0;color:#fff;background:linear-gradient(90deg,var(--brand1),#4f7bff)}
+.btn svg{width:18px;height:18px}
+.stats{display:flex;gap:36px;flex-wrap:wrap;margin-top:56px}
+.stats div{font-size:14px;color:var(--muted)}
+.stats strong{display:block;font-family:"Space Grotesk";font-size:28px;color:var(--text)}
+
+/* Sekcie */
+section{padding:72px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:32px;flex-wrap:wrap}
+.head h2{font-size:clamp(30px,4vw,42px)}
+.head p{color:var(--muted);margin:8px 0 0;max-width:52ch}
+
+/* Projekty */
+.grid{display:grid;gap:24px;grid-template-columns:1fr}
+.card{display:grid;grid-template-columns:1fr;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px)}
+.card.big{grid-template-columns:1.05fr 1fr}
+.card .body{padding:32px;display:flex;flex-direction:column}
+.card .top{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.card .ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;flex:none;overflow:hidden;background:color-mix(in srgb,var(--c) 14%,transparent)}
+.card .ico img{width:100%;height:100%;object-fit:cover}
+.card h3{font-size:26px}
+.card .sub{color:var(--muted);font-size:14px}
+.badge{margin-left:auto;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.badge.spustene{background:rgba(34,197,94,.14);color:#16a34a}
+.badge.beta{background:rgba(59,130,246,.14);color:#3b82f6}
+.badge.pripravujem{background:var(--chip);color:var(--muted)}
+.card .desc{color:var(--muted);margin:0 0 18px}
+.card ul{list-style:none;padding:0;margin:0 0 26px;display:flex;flex-wrap:wrap;gap:8px}
+.card li{font-size:13px;font-weight:500;background:var(--chip);padding:6px 11px;border-radius:999px}
+.card .go{margin-top:auto;align-self:flex-start;color:#fff;background:var(--c);border:0}
+.shot{position:relative;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,var(--bg2)),var(--bg2));padding:28px 0 0 28px;display:flex;align-items:flex-end;min-height:260px}
+.shot img{width:100%;display:block;border-radius:12px 0 0 0;box-shadow:0 20px 50px rgba(10,20,60,.25);border:1px solid var(--line);border-right:0;border-bottom:0}
+.soon{border-style:dashed;box-shadow:none;background:transparent}
+.soon .body{align-items:flex-start;justify-content:center;min-height:200px}
+.soon .ico{background:var(--chip);font-size:26px;color:var(--muted)}
+
+/* O mne */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.pill h3{font-size:19px;margin-bottom:8px}
+.pill p{margin:0;color:var(--muted)}
+.pill .n{font-family:"Space Grotesk";font-weight:700;font-size:14px;color:var(--brand1);margin-bottom:10px}
+
+/* Kontakt */
+.cta{border-radius:26px;padding:48px;color:#fff;background:linear-gradient(120deg,#5b4bff,#2f7bff 55%,#00b9a0);position:relative;overflow:hidden}
+.cta h2{font-size:clamp(28px,4vw,40px);max-width:18ch}
+.cta p{opacity:.88;max-width:50ch;margin:12px 0 26px}
+.cta .btn{background:#fff;color:#1b1f3b;border:0}
+
+footer{padding:40px 0 56px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px}
+
+@media (max-width:860px){
+  .card.big{grid-template-columns:1fr}
+  .shot{min-height:0}
+  .about{grid-template-columns:1fr}
+  .nav nav a.hide-m{display:none}
+  .hero{padding:64px 0 48px}
+  .card .body{padding:24px}
+  .cta{padding:32px 24px}
+  section{padding:56px 0}
+}
+@media (min-width:861px){ .grid.two{grid-template-columns:1fr 1fr} }
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#" aria-label="smogiworld">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d5cff"/><stop offset="1" stop-color="#00c2a8"/></linearGradient></defs><circle cx="32" cy="32" r="26" fill="url(#lg)"/><ellipse cx="32" cy="32" rx="30" ry="10" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="3" transform="rotate(-18 32 32)"/></svg>
+      <span>smogi<b>world</b></span>
+    </a>
+    <nav>
+      <a href="#projekty">Projekty</a>
+      <a href="#o-mne" class="hide-m">O mne</a>
+      <a href="#kontakt" class="hide-m">Kontakt</a>
+      <button class="theme" id="theme" aria-label="Prepnúť svetlý alebo tmavý režim">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><i></i> Nové projekty pribúdajú</span>
+      <h1>Nástroje, ktoré robia <span>bežné veci jednoduchšie.</span></h1>
+      <p>Vitaj v smogiworld. Tu nájdeš všetky moje projekty na jednom mieste. Sú jednoduché, zadarmo a fungujú hneď, bez registrácie.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projekty">Pozrieť projekty
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+        <a class="btn" href="https://pdftlac.sk">Vyskúšať PDF Tlač</a>
+      </div>
+      <div class="stats">
+        <div><strong id="pocet">1</strong>projekt online</div>
+        <div><strong>0 €</strong>zadarmo</div>
+        <div><strong>Bez registrácie</strong>otvoríš a ideš</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="projekty">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2>Projekty</h2>
+          <p>Každý projekt rieši jednu konkrétnu vec. Klikni a hneď ho použi.</p>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="o-mne">
+    <div class="wrap">
+      <div class="head"><div>
+        <h2>Ako tvorím</h2>
+        <p>Štyri pravidlá, podľa ktorých robím každý projekt.</p>
+      </div></div>
+      <div class="about">
+        <div class="pill"><div class="n">01</div><h3>Jednoducho</h3><p>Pochopíš to na prvý pohľad. Žiadne zložité menu, žiadne návody na 20 strán.</p></div>
+        <div class="pill"><div class="n">02</div><h3>Zadarmo a bez registrácie</h3><p>Otvoríš stránku a ideš. Nemusíš zadávať e-mail ani heslo.</p></div>
+        <div class="pill"><div class="n">03</div><h3>Tvoje súbory zostanú u teba</h3><p>Kde sa dá, všetko beží priamo v tvojom zariadení. Nič neposielame na server.</p></div>
+        <div class="pill"><div class="n">04</div><h3>Stále lepšie</h3><p>Projekty vylepšujem podľa toho, čo ľudia naozaj potrebujú. Tvoj názor má váhu.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <div class="wrap">
+      <div class="cta">
+        <h2>Máš nápad alebo pripomienku?</h2>
+        <p>Napíš mi, čo by ti pomohlo. Najlepšie nápady sa stanú ďalším projektom.</p>
+        <div class="btns" id="kontakt-btns">
+          <a class="btn" href="https://pdftlac.sk">Ohodnotiť PDF Tlač</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="rok"></span> smogiworld · <span id="prev"></span></span>
+    <span><a href="#projekty">Projekty</a> · <a href="#kontakt">Kontakt</a></span>
+  </div>
+</footer>
+
+<script src="projekty.js"></script>
+<script>
+(function(){
+  var D = window.SMOGI || {projekty:[]};
+  var stavy = {spustene:"Spustené", beta:"Beta", pripravujem:"Pripravujem"};
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+  var grid = document.getElementById("grid"), html = "";
+  var p = D.projekty || [];
+  p.forEach(function(x, i){
+    var big = i === 0 && x.obrazok;
+    html += '<article class="card'+(big?' big':'')+'" style="--c:'+esc(x.farba||"#6d5cff")+'">'+
+      '<div class="body">'+
+        '<div class="top"><div class="ico">'+(x.ikona?'<img src="'+esc(x.ikona)+'" alt="">':'')+'</div>'+
+        '<div><h3>'+esc(x.nazov)+'</h3><div class="sub">'+esc(x.podnadpis)+'</div></div>'+
+        '<span class="badge '+esc(x.stav)+'">'+esc(stavy[x.stav]||x.stav)+'</span></div>'+
+        '<p class="desc">'+esc(x.popis)+'</p>'+
+        (x.body&&x.body.length?'<ul>'+x.body.map(function(b){return '<li>'+esc(b)+'</li>'}).join("")+'</ul>':'')+
+        (x.odkaz?'<a class="btn go" href="'+esc(x.odkaz)+'">'+esc(x.odkazText||"Otvoriť")+' →</a>':'')+
+      '</div>'+
+      (big?'<div class="shot"><img src="'+esc(x.obrazok)+'" alt="Ukážka '+esc(x.nazov)+'" loading="lazy"></div>':'')+
+    '</article>';
+  });
+  html += '<article class="card soon"><div class="body"><div class="top"><div class="ico">+</div>'+
+    '<div><h3>Ďalší projekt</h3><div class="sub">Už na ňom pracujem</div></div></div>'+
+    '<p class="desc" style="margin:0">Čoskoro tu pribudne ďalší užitočný nástroj.</p></div></article>';
+  grid.innerHTML = html;
+  if (p.length > 1) grid.classList.add("two");
+
+  var online = p.filter(function(x){return x.stav!=="pripravujem"}).length;
+  document.getElementById("pocet").textContent = online;
+  document.getElementById("pocet").nextSibling.textContent = online===1?"projekt online":(online<5?"projekty online":"projektov online");
+  document.getElementById("rok").textContent = new Date().getFullYear();
+  document.getElementById("prev").textContent = D.prevadzkovatel ? "Prevádzkovateľ: "+D.prevadzkovatel : "";
+  if (D.kontaktEmail) {
+    var a = document.createElement("a");
+    a.className = "btn"; a.href = "mailto:"+D.kontaktEmail; a.textContent = "Napíš mi";
+    document.getElementById("kontakt-btns").prepend(a);
+  }
+
+  var root = document.documentElement, t = null;
+  try { t = localStorage.getItem("smogi-tema"); } catch(e){}
+  if (t) root.setAttribute("data-theme", t);
+  document.getElementById("theme").onclick = function(){
+    var dark = root.getAttribute("data-theme") ? root.getAttribute("data-theme")==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    var n = dark ? "light" : "dark";
+    root.setAttribute("data-theme", n);
+    try { localStorage.setItem("smogi-tema", n); } catch(e){}
+  };
+})();
+</script>
+</body>
+</html>
