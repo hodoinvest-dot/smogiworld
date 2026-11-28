@@ -7,7 +7,7 @@
 
   stav:  "spustene"  = zelený štítok „Spustené“
          "beta"      = modrý štítok „Beta“
-         "pripravujem" = sivý štítok „Pripravujem“
+         "pripravujem" = sivý štítok „Pripravujeme“
   farba: hlavná farba karty (napr. "#2563eb")
   obrazok: náhľad (súbor v priečinku obrazky/), môže byť ""
   ==========================================================
@@ -56,6 +56,25 @@ window.SMOGI = {
       obrazok: "obrazky/skillap.webp",
       ikona: "obrazky/skillap-ikona.png",
       farba: "#111111",
+    },
+
+    {
+      nazov: "Copytify",
+      podnadpis: "AI copywriting pre e-shopy a firemné weby",
+      popis:
+        "Z názvu a parametrov produktu vygeneruje popisy produktov, SEO texty, feedy, príspevky na siete aj e-maily. V 6 jazykoch: SK, CZ, PL, HU, DE a EN. Vyskúšaš zadarmo: 5 kreditov, bez platobnej karty.",
+      body: [
+        "Popisy produktov",
+        "SEO title a meta",
+        "Feedy Heureka, Zboží, Google",
+        "Siete a e-maily",
+      ],
+      stav: "pripravujem",
+      odkaz: "https://copytify.sk",
+      odkazText: "Pozrieť Copytify",
+      obrazok: "",
+      ikona: "obrazky/copytify-ikona.svg",
+      farba: "#0d9488",
     },
 
     // ↓ Sem pridaj ďalší projekt (skopíruj blok vyššie) ↓
