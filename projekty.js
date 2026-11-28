@@ -39,6 +39,25 @@ window.SMOGI = {
       farba: "#2563eb",
     },
 
+    {
+      nazov: "Skillap",
+      podnadpis: "Knižnica AI skillov pre Claude a ChatGPT",
+      popis:
+        "Hotové pracovné postupy, ktoré si Claude a ChatGPT načítajú samy. Pýtaš sa ako vždy a dostaneš prácu podľa overenej metódy.",
+      body: [
+        "Popisy produktov",
+        "Príspevky na siete",
+        "SEO články",
+        "Prompty na obrázky a video",
+      ],
+      stav: "pripravujem",
+      odkaz: "https://skillap.pro",
+      odkazText: "Získať skorý prístup",
+      obrazok: "obrazky/skillap.webp",
+      ikona: "obrazky/skillap-ikona.png",
+      farba: "#111111",
+    },
+
     // ↓ Sem pridaj ďalší projekt (skopíruj blok vyššie) ↓
   ],
 };
