@@ -349,6 +349,7 @@ footer .srdce{color:var(--ruz)}
   </div>
 </footer>
 
+<script data-goatcounter="https://smogiworld.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="projekty.js"></script>
 <script>
 (function(){
@@ -386,6 +387,14 @@ footer .srdce{color:var(--ruz)}
     b.firstElementChild.className = "btn ghost";
     b.prepend(a);
   }
+
+  // počítadlo klikov na projekty (GoatCounter, bez cookies)
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest("a[href^='http']");
+    if (!a || !window.goatcounter || !window.goatcounter.count) return;
+    var h = a.hostname.replace(/^www\./,"");
+    window.goatcounter.count({ path: "klik-" + h, title: (a.textContent||"").trim(), event: true });
+  });
 
   // jemné objavenie pri scrollovaní
   var els = document.querySelectorAll(".reveal");
