@@ -21,7 +21,7 @@ window.SMOGI = {
 
   projekty: [
     {
-      nazov: "PDF Tlač",
+      nazov: "PDF Tlač (SK)",
       podnadpis: "PDF, Word a Excel v jednej apke",
       popis:
         "Otvoríš PDF, Word alebo Excel, upravíš ho, podpíšeš a vytlačíš. Bez inštalácie, zadarmo a funguje aj bez internetu.",
