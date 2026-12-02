@@ -96,6 +96,25 @@ window.SMOGI = {
       farba: "#0d9488",
     },
 
+    {
+      nazov: "Eshop Autopilot",
+      podnadpis: "AI pomocník na správu tovaru v e-shope",
+      popis:
+        "Pridáš, upravíš alebo zmažeš veľa produktov naraz. Nahráš CSV z hocijakého e-shopu (Shopify, WooCommerce, Shoptet, PrestaShop, Upgates aj Excel), jedným klikom zmeníš ceny či sklad a AI ti napíše popisy. Na konci si stiahneš hotový súbor na import.",
+      body: [
+        "Hromadné pridanie, úprava, mazanie",
+        "Ceny, sklad a kategórie naraz",
+        "Export pre Shopify a WooCommerce",
+        "AI popisy produktov",
+      ],
+      stav: "beta",
+      odkaz: "https://claude.ai/artifact/2qFQWLcYwoLSzFkrUHPVTT",
+      odkazText: "Vyskúšať Eshop Autopilot",
+      obrazok: "",
+      ikona: "obrazky/eshop-autopilot-ikona.svg",
+      farba: "#ea580c",
+    },
+
     // ↓ Sem pridaj ďalší projekt (skopíruj blok vyššie) ↓
   ],
 };
