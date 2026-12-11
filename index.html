@@ -180,6 +180,15 @@ section{padding:80px 0}
 .card li:nth-child(4n+3){background:var(--pastel-b)}
 .card li:nth-child(4n+4){background:var(--pastel-z)}
 .card .go{margin-top:auto;align-self:flex-start}
+.nove{background:var(--pastel-m);border-radius:22px;padding:18px 20px;margin:0 0 26px}
+.nove-h{font-family:"Baloo 2";font-weight:700;font-size:18px;display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.nove-dot{width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(20,184,150,.22);animation:pulz 2s ease-in-out infinite}
+@keyframes pulz{50%{box-shadow:0 0 0 8px rgba(20,184,150,0)}}
+.card .nove ul{display:block;margin:0 0 10px}
+.card .nove li{background:none!important;padding:3px 0 3px 22px;border-radius:0;font-size:15px;font-weight:600;position:relative}
+.card .nove li:before{content:"✓";position:absolute;left:0;color:var(--mint);font-weight:900}
+.nove a{font-weight:800;color:var(--text);text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){.nove-dot{animation:none}}
 .shot{position:relative;background:var(--pastel-f);padding:34px 0 0 34px;display:flex;align-items:flex-end;min-height:280px;overflow:hidden}
 .shot:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--pastel-m);right:-60px;top:-80px}
 .shot img{position:relative;width:100%;display:block;border-radius:16px 0 0 0;box-shadow:0 24px 50px rgba(60,40,140,.22)}
@@ -369,6 +378,7 @@ footer .srdce{color:var(--ruz)}
         '<span class="badge '+esc(x.stav)+'">'+esc(stavy[x.stav]||x.stav)+'</span></div>'+
         '<p class="desc">'+esc(x.popis)+'</p>'+
         (x.body&&x.body.length?'<ul>'+x.body.map(function(b){return '<li>'+esc(b)+'</li>'}).join("")+'</ul>':'')+
+        (x.novinky&&x.novinky.polozky?'<div class="nove"><div class="nove-h"><span class="nove-dot"></span>'+esc(x.novinky.nadpis||"Čo je nové")+'</div><ul>'+x.novinky.polozky.map(function(b){return '<li>'+esc(b)+'</li>'}).join("")+'</ul>'+(x.novinky.odkaz?'<a href="'+esc(x.novinky.odkaz)+'">'+esc(x.novinky.odkazText||"Všetky novinky")+' →</a>':'')+'</div>':'')+
         (x.odkaz?'<a class="btn primary go" href="'+esc(x.odkaz)+'">'+esc(x.odkazText||"Otvoriť")+' →</a>':'')+
       '</div>'+
       (big?'<div class="shot"><img src="'+esc(x.obrazok)+'" alt="Ukážka '+esc(x.nazov)+'" loading="lazy"></div>':'')+

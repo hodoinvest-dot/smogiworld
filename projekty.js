@@ -34,6 +34,22 @@ window.SMOGI = {
       stav: "beta",
       odkaz: "https://pdftlac.sk/?utm_source=smogiworld&utm_medium=web",
       odkazText: "Otvoriť apku",
+      // Novinky: krátky zoznam „Čo je nové“ na karte (môže chýbať)
+      novinky: {
+        nadpis: "Čo je nové v decembri",
+        polozky: [
+          "PDF → Word: z PDF urobíš Word a prepisuješ text",
+          "Hľadať v PDF: nájde slovo aj sumu",
+          "Excel počíta vzorce ako ozajstný Excel",
+          "Kalkulačka jedným klikom, aj ako okienko nad všetkými oknami",
+          "Podpis z fotky, biele pozadie zmizne samo",
+          "Čísla z PDF faktúry skopíruješ dvojklikom",
+          "Nedávne súbory a automatické ukladanie ako v Office",
+          "Česká verzia pre známych v Česku: pdftisk.cz",
+        ],
+        odkaz: "https://pdftlac.sk/novinky.html?utm_source=smogiworld&utm_medium=web",
+        odkazText: "Všetky novinky",
+      },
       obrazok: "obrazky/pdf-tlac.webp",
       ikona: "obrazky/pdf-tlac-ikona.png",
       farba: "#2563eb",
